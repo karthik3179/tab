@@ -1,0 +1,236 @@
+    Id  MSSubClass       LotArea  OverallQual  OverallCond  \
+count  200.000000  200.000000    200.000000   200.000000   200.000000   
+mean   100.500000   46.000000   8046.850000     5.700000     5.335000   
+std     57.879185   19.848674   3628.766915     2.936514     3.012999   
+min      1.000000   20.000000   2013.000000     1.000000     1.000000   
+25%     50.750000   30.000000   4918.000000     3.000000     3.000000   
+50%    100.500000   60.000000   8047.500000     6.000000     5.000000   
+75%    150.250000   60.000000  11390.250000     8.000000     8.000000   
+max    200.000000   70.000000  14891.000000    10.000000    10.000000   
+
+         YearBuilt    GrLivArea  BedroomAbvGr  GarageCars      SalePrice  
+count   200.000000   190.000000     200.00000  200.000000     200.000000  
+mean   1985.150000  2389.089474       3.59500    2.100000  283385.915000  
+std      21.229246   992.762442       1.60745    1.459676  128665.406668  
+min    1950.000000   506.000000       1.00000    0.000000   55697.000000  
+25%    1967.000000  1603.750000       2.00000    1.000000  173477.000000  
+50%    1984.500000  2467.500000       3.00000    2.000000  300837.000000  
+75%    2004.000000  3207.250000       5.00000    3.000000  386770.250000  
+max    2019.000000  4000.000000       6.00000    4.000000  499399.000000  
+
+print(df.duplicated().sum())
+     
+0
+
+print(df.isnull().sum())
+
+     
+Id               0
+MSSubClass       0
+LotArea          0
+Neighborhood    10
+OverallQual      0
+OverallCond      0
+YearBuilt        0
+HouseStyle       0
+GrLivArea       10
+BedroomAbvGr     0
+GarageCars       0
+SalePrice        0
+dtype: int64
+
+print(df.isnull().sum().sum())
+     
+20
+
+print(df.isnull().sum()[df.isnull().sum() > 0])
+     
+Neighborhood    10
+GrLivArea       10
+dtype: int64
+
+print((df.isnull().sum() / len(df)) * 100)
+     
+Id              0.0
+MSSubClass      0.0
+LotArea         0.0
+Neighborhood    5.0
+OverallQual     0.0
+OverallCond     0.0
+YearBuilt       0.0
+HouseStyle      0.0
+GrLivArea       5.0
+BedroomAbvGr    0.0
+GarageCars      0.0
+SalePrice       0.0
+dtype: float64
+
+print(df.isnull().sum().idxmax())
+print("Missing Values:", df.isnull().sum().max())
+     
+Neighborhood
+Missing Values: 10
+
+df["Neighborhood"] = df["Neighborhood"].fillna(df["Neighborhood"].mode()[0])
+     
+
+df["LotArea"] = df["LotArea"].fillna(df["LotArea"].median())
+     
+
+df["OverallQual"] = df["OverallQual"].fillna(df["OverallQual"].median())
+     
+
+df["OverallCond"] = df["OverallCond"].fillna(df["OverallCond"].median())
+     
+
+df["HouseStyle"] = df["HouseStyle"].fillna(df["HouseStyle"].mode()[0])
+     
+
+df["GarageCars"] = df["GarageCars"].fillna(0)
+     
+
+threshold = len(df) * 0.5
+df = df.dropna(axis=1, thresh=threshold)
+
+print("Updated Dataset Information:")
+df.info()
+     
+Updated Dataset Information:
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 200 entries, 0 to 199
+Data columns (total 12 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   Id            200 non-null    int64  
+ 1   MSSubClass    200 non-null    int64  
+ 2   LotArea       200 non-null    int64  
+ 3   Neighborhood  200 non-null    object 
+ 4   OverallQual   200 non-null    int64  
+ 5   OverallCond   200 non-null    int64  
+ 6   YearBuilt     200 non-null    int64  
+ 7   HouseStyle    200 non-null    object 
+ 8   GrLivArea     190 non-null    float64
+ 9   BedroomAbvGr  200 non-null    int64  
+ 10  GarageCars    200 non-null    int64  
+ 11  SalePrice     200 non-null    int64  
+dtypes: float64(1), int64(9), object(2)
+memory usage: 18.9
+
+               Id  MSSubClass       LotArea  OverallQual  OverallCond  \
+count  200.000000  200.000000    200.000000   200.000000   200.000000   
+mean   100.500000   46.000000   8046.850000     5.700000     5.335000   
+std     57.879185   19.848674   3628.766915     2.936514     3.012999   
+min      1.000000   20.000000   2013.000000     1.000000     1.000000   
+25%     50.750000   30.000000   4918.000000     3.000000     3.000000   
+50%    100.500000   60.000000   8047.500000     6.000000     5.000000   
+75%    150.250000   60.000000  11390.250000     8.000000     8.000000   
+max    200.000000   70.000000  14891.000000    10.000000    10.000000   
+
+         YearBuilt    GrLivArea  BedroomAbvGr  GarageCars      SalePrice  
+count   200.000000   190.000000     200.00000  200.000000     200.000000  
+mean   1985.150000  2389.089474       3.59500    2.100000  283385.915000  
+std      21.229246   992.762442       1.60745    1.459676  128665.406668  
+min    1950.000000   506.000000       1.00000    0.000000   55697.000000  
+25%    1967.000000  1603.750000       2.00000    1.000000  173477.000000  
+50%    1984.500000  2467.500000       3.00000    2.000000  300837.000000  
+75%    2004.000000  3207.250000       5.00000    3.000000  386770.250000  
+max    2019.000000  4000.000000       6.00000    4.000000  499399.000000  
+
+print(df.duplicated().sum())
+     
+0
+
+print(df.isnull().sum())
+
+     
+Id               0
+MSSubClass       0
+LotArea          0
+Neighborhood    10
+OverallQual      0
+OverallCond      0
+YearBuilt        0
+HouseStyle       0
+GrLivArea       10
+BedroomAbvGr     0
+GarageCars       0
+SalePrice        0
+dtype: int64
+
+print(df.isnull().sum().sum())
+     
+20
+
+print(df.isnull().sum()[df.isnull().sum() > 0])
+     
+Neighborhood    10
+GrLivArea       10
+dtype: int64
+
+print((df.isnull().sum() / len(df)) * 100)
+     
+Id              0.0
+MSSubClass      0.0
+LotArea         0.0
+Neighborhood    5.0
+OverallQual     0.0
+OverallCond     0.0
+YearBuilt       0.0
+HouseStyle      0.0
+GrLivArea       5.0
+BedroomAbvGr    0.0
+GarageCars      0.0
+SalePrice       0.0
+dtype: float64
+
+print(df.isnull().sum().idxmax())
+print("Missing Values:", df.isnull().sum().max())
+     
+Neighborhood
+Missing Values: 10
+
+df["Neighborhood"] = df["Neighborhood"].fillna(df["Neighborhood"].mode()[0])
+     
+
+df["LotArea"] = df["LotArea"].fillna(df["LotArea"].median())
+     
+
+df["OverallQual"] = df["OverallQual"].fillna(df["OverallQual"].median())
+     
+
+df["OverallCond"] = df["OverallCond"].fillna(df["OverallCond"].median())
+     
+
+df["HouseStyle"] = df["HouseStyle"].fillna(df["HouseStyle"].mode()[0])
+     
+
+df["GarageCars"] = df["GarageCars"].fillna(0)
+     
+
+threshold = len(df) * 0.5
+df = df.dropna(axis=1, thresh=threshold)
+
+print("Updated Dataset Information:")
+df.info()
+     
+Updated Dataset Information:
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 200 entries, 0 to 199
+Data columns (total 12 columns):
+ #   Column        Non-Null Count  Dtype  
+---  ------        --------------  -----  
+ 0   Id            200 non-null    int64  
+ 1   MSSubClass    200 non-null    int64  
+ 2   LotArea       200 non-null    int64  
+ 3   Neighborhood  200 non-null    object 
+ 4   OverallQual   200 non-null    int64  
+ 5   OverallCond   200 non-null    int64  
+ 6   YearBuilt     200 non-null    int64  
+ 7   HouseStyle    200 non-null    object 
+ 8   GrLivArea     190 non-null    float64
+ 9   BedroomAbvGr  200 non-null    int64  
+ 10  GarageCars    200 non-null    int64  
+ 11  SalePrice     200 non-null    int64  
+dtypes: float64(1), int64(9), object(2)
+memory usage: 18.9+ KB
+
